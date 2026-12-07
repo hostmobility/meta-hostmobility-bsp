@@ -14,13 +14,14 @@ file://0018-power-reset-gpio-poweroff-add-force-mode.patch  \
 file://0022-gpio-keys-make-disabled-keys-not-wake-system.patch  \
 file://0030-gpio-pca953x-driver-minimize-error-print-out.patch \
 file://0031-hmx-m7-regress-back-to-safe-memory-address-for-watchdog.patch \
+file://0032-scsi-core-validate-mode-sense-lengths-in-scsi_cdl_enable.patch \
 "
 
 SRCBRANCH = "6.6-2.2.x-imx_var01"
 SRC_URI = "${KERNEL_SRC};branch=${SRCBRANCH}"
-SRCREV = "d5ae748b1c9683c61d04dd20deb36787d46dc184"
+SRCREV = "3540d5c167a1aac366a60a1043cbe18b8e549eae"
 
-LINUX_VERSION = "6.6.144"
+LINUX_VERSION = "6.6.157"
 LINUX_VERSION_EXTENSION = "-var-lts-next"
 
 COMPATIBLE_MACHINE = "(imx8mp-var-dart-hmx1)"

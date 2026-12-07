@@ -3,8 +3,8 @@ From: OpenEmbedded <oe.patch@oe>
 Date: Tue, 21 Apr 2026 12:08:12 +0200
 Subject: [PATCH 1/1] gpio: pca953x: restore suspend/resume on HMX
 
-Re-enable the PM ops disabled in "gpio: pca953x: Disable PM routines" and
-fix the two things that made them useless on imx8mp-var-dart-hmx1:
+Fix the two things that make the PM ops (re-enabled by Variscite in
+70f594c4cab6) useless on imx8mp-var-dart-hmx1:
 
  - Reinstate the disable_irq()/enable_irq() pair from upstream 3e38f946062b
    ("gpio: pca953x: fix IRQ storm on system wake up"), dropped when the
@@ -119,16 +119,6 @@ index 0ff4e7118a78..df4dfd090be5 100644
  }
  #endif
 
-@@ -1402,9 +1419,7 @@ static SIMPLE_DEV_PM_OPS(pca953x_pm_ops, pca953x_suspend, pca953x_resume);
- static struct i2c_driver pca953x_driver = {
- 	.driver = {
- 		.name	= "pca953x",
--#if 0
- 		.pm	= &pca953x_pm_ops,
--#endif
- 		.of_match_table = pca953x_dt_ids,
- 		.acpi_match_table = pca953x_acpi_ids,
- 	},
 --
 2.34.1
 
